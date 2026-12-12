@@ -1,0 +1,181 @@
+\documentclass[11pt]{article}
+
+\usepackage[letterpaper, margin=1in, headheight=36pt, headsep=18pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[table]{xcolor}
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage{longtable}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage{hyperref}
+
+\definecolor{uwpurple}{HTML}{4B2E83}
+\definecolor{modulegray}{HTML}{F2F2F2}
+\definecolor{headergray}{HTML}{D9D9D9}
+
+\hypersetup{colorlinks=true, urlcolor=blue, linkcolor=blue}
+
+\newcommand{\updated}{Dec 12, 2026}
+
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\fancyhead[C]{\color{uwpurple}\Large\textsc{University} \textit{of} \textsc{Washington}}
+\fancyfoot[L]{\color{uwpurple}\small Updated on: \updated}
+
+\titleformat{\section}{\Large}{}{0pt}{}
+\titlespacing*{\section}{0pt}{18pt}{8pt}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{8pt}
+\setlist[itemize]{topsep=2pt, itemsep=2pt}
+
+\newcommand{\module}[1]{\rowcolor{modulegray}\multicolumn{3}{|l|}{\textbf{#1}} \\ \hline}
+
+\begin{document}
+
+{\Huge SYLLABUS}
+
+\vspace{14pt}
+{\LARGE Information Retrieval and Web Search}
+
+\vspace{8pt}
+{\LARGE \underline{TCSS 554, Winter 2027}}
+
+\vspace{14pt}
+{\LARGE University of Washington (Tacoma Campus)}
+
+\vspace{10pt}
+\begin{tabular}{@{}ll@{}}
+Instructor:    & Dongfang Zhao \\
+E-mail:        & \href{mailto:dzhao@cs.washington.edu}{dzhao@cs.washington.edu} \\
+Office:        & CP 225 \\
+Office Hours:  & 9:00 -- 10:00 AM, T/Th, by appointment \\
+Lectures:      & 10:10 AM -- 12:10 PM, T/Th, WG 210 \\
+Textbook:      & None \\
+TA:            & None \\
+\end{tabular}
+
+\section*{Course Description}
+
+People and programs find information through search, from web search engines that rank pages across the whole web to large language models that look up documents before answering a question. This course introduces the principles and practice of information retrieval and web search. We begin with the foundations: retrieval as top-k search, evaluation with benchmarks and metrics such as precision, recall, and normalized discounted cumulative gain (nDCG), and the inverted index with BM25 ranking. We then study dense retrieval and vector search, from exact k-nearest-neighbor search on GPUs to approximate nearest neighbor indexes and billion-scale systems. Next, we examine the architecture of web search engines, including crawling, link analysis with PageRank, multi-stage ranking, and serving at scale. The course concludes with retrieval for large language models, including retrieval-augmented generation. Throughout the course, students will read and critique influential research papers and carry out an independent research project that applies information retrieval techniques to a problem of their choice.
+
+\section*{Prerequisites}
+
+Proficiency in Python programming and familiarity with the Linux command line. Background in data structures, linear algebra, and machine learning is helpful but not required.
+
+\section*{Class Format and Grading}
+
+The class format will be primarily lectures, in-class exercises, and project discussions. Each two-hour session typically begins with a 60--75 minute lecture, which is recorded, followed by a short break. The remainder of the session is devoted to hands-on exercises and discussions of paper reviews and final projects, which are not recorded. Lecture slides and exercise materials will be posted on Canvas before the lecture. The midterm exam takes place in class, and the final exam takes place during finals week.
+
+Students will write three paper reviews and a project proposal, take a midterm exam and a final exam, and complete an individual final project with a written report. The workload and grade are broken down into the following:
+
+\begin{center}
+\begin{tabular}{|p{0.45\textwidth}|p{0.21\textwidth}|}
+\hline
+3 Paper Reviews + 1 Project Proposal & 4 * 10\% = 40\% \\ \hline
+Midterm Exam                         & 20\% \\ \hline
+Final Exam                           & 20\% \\ \hline
+1 Final Project Report               & 20\% \\ \hline
+\end{tabular}
+\end{center}
+
+The above 100-scale grade will then be converted into UW's 4.0-scale as follows:
+
+\begin{center}
+\small
+\begin{tabular}{|ll||ll||ll||ll|}
+\hline
+\textbf{Grade} & \textbf{Score} & \textbf{Grade} & \textbf{Score} & \textbf{Grade} & \textbf{Score} & \textbf{Grade} & \textbf{Score} \\ \hline
+4.0 & 98--100 & 3.4 & 89 & 2.4 & 79 & 1.4 & 69 \\ \hline
+3.9 & 95--97  & 3.3 & 88 & 2.3 & 78 & 1.3 & 68 \\ \hline
+3.8 & 93--94  & 3.2 & 87 & 2.2 & 77 & 1.2 & 67 \\ \hline
+3.7 & 92      & 3.1 & 86 & 2.1 & 76 & 1.1 & 66 \\ \hline
+3.6 & 91      & 3.0 & 85 & 2.0 & 75 & 1.0 & 65 \\ \hline
+3.5 & 90      & 2.9 & 84 & 1.9 & 74 & 0.9 & 64 \\ \hline
+    &         & 2.8 & 83 & 1.8 & 73 & 0.8 & 62--63 \\ \hline
+    &         & 2.7 & 82 & 1.7 & 72 & 0.7 & 61 \\ \hline
+    &         & 2.6 & 81 & 1.6 & 71 & 0.0 & 0--60 \\ \hline
+    &         & 2.5 & 80 & 1.5 & 70 &     &        \\ \hline
+\end{tabular}
+\end{center}
+
+\newpage
+\section*{Tentative Schedule}
+
+The schedule below is tentative and may be adjusted as the course progresses. Exact dates and deadlines will be posted on Canvas.
+
+{\small
+\renewcommand{\arraystretch}{1.1}
+\begin{longtable}{|>{\raggedright\arraybackslash}p{0.09\textwidth}|>{\raggedright\arraybackslash}p{0.62\textwidth}|>{\raggedright\arraybackslash}p{0.21\textwidth}|}
+\hline
+\rowcolor{headergray}\textbf{Session} & \textbf{Topic} & \textbf{Milestones} \\ \hline
+\endhead
+\module{Module 1: Foundations of Retrieval}
+1 & Course overview and top-k retrieval: retrieval as top-k search, benchmarks with pooled relevance labels from the Text Retrieval Conference (TREC) & \\ \hline
+2 & Evaluation metrics: precision@k, recall@k, mean reciprocal rank (MRR), normalized discounted cumulative gain (nDCG) & \\ \hline
+3 & Inverted indexes: index construction, compression of posting lists with gap encoding and variable-byte codes & \\ \hline
+4 & Ranking with term statistics: TF-IDF, BM25, dynamic pruning with WAND & Project topic discussion \\ \hline
+\module{Module 2: Dense Retrieval and Vector Search}
+5 & Dense retrieval: embedding vectors, inner-product scoring, the cost of computing and storing vectors & \\ \hline
+6 & Hybrid retrieval and re-ranking: combining BM25 with dense retrieval, re-ranking the top candidates & Project proposal due (graded as a paper review) \\ \hline
+7 & Exact k-nearest-neighbor search: matrix multiplication followed by top-k selection, the roofline cost model & \\ \hline
+8 & Exact search on GPUs: parallel top-k selection, query batching, sharding across GPUs & Paper Review 1 due \\ \hline
+9 & Approximate nearest neighbor search I: inverted file (IVF) indexes with k-means versus DBSCAN, graph indexes such as HNSW & \\ \hline
+10 & Approximate nearest neighbor search II: product quantization, recall versus throughput & \\ \hline
+11 & Midterm exam (Lectures 1--10) & Midterm exam \\ \hline
+12 & Billion-scale indexes I: memory estimates, graph indexes on SSDs such as DiskANN & \\ \hline
+13 & Billion-scale indexes II: sharding and merging results, inserting and deleting vectors without rebuilding & Paper Review 2 due; project check-in \\ \hline
+\module{Module 3: Web Search}
+14 & Crawling and link analysis: politeness, freshness, near-duplicate detection, PageRank & \\ \hline
+15 & Query processing and serving: multi-stage ranking with learning to rank, sharding, replication, caching, tail latency & \\ \hline
+\module{Module 4: Retrieval for Large Language Models}
+16 & Retrieval-augmented generation (RAG): retrieving passages for prompts, chunking, choosing embedding models & \\ \hline
+17 & Evaluating RAG, top-k attention as vector search inside LLMs & Paper Review 3 due \\ \hline
+\module{Wrap-Up}
+18 & Emerging topics in retrieval & \\ \hline
+19 & Project clinic & \\ \hline
+20 & Course review & \\ \hline
+Finals & Final exam: Thu, Mar 18, 10:10 AM -- 12:10 PM, WG 210 & Final report due \\ \hline
+\end{longtable}
+}
+
+\section*{Late Policy}
+
+All paper reviews, the project proposal, and the final report are due on Canvas by midnight on their due date. You may resubmit as many times as you wish before the deadline. You would receive \textbf{zero (0)} points if the submission is late unless you inform us with valid reasons \textbf{BEFORE} the deadline. Exams must be taken on the scheduled day; if you have a conflict, contact the instructor as early as possible.
+
+\section*{Academic Honesty}
+
+Plagiarism (claiming the work of others for your own) is not acceptable. All paper reviews and final projects must be completed individually. However, limited collaboration is permitted within this policy.
+
+The following actions are acceptable:
+\begin{itemize}
+    \item Contacting the instructor for help with, or clarification on, an assignment.
+    \item Posting messages to the class discussion board about parts of the assignment, without posting actual code.
+    \item Discussing the assignment in general terms with other students, without sharing code or algorithmic details.
+\end{itemize}
+
+The following actions are not acceptable:
+\begin{itemize}
+    \item Sharing your homework or programming solution with another student.
+    \item Sitting with another student and walking the student through the solution step by step.
+    \item Discussing the algorithm for completing an entire assignment or large portions of an assignment in detail with another student.
+    \item Receiving code from other students, the Internet, or other sources and submitting the code as your own work.
+    \item Posting your programming solutions on a public Internet website.
+\end{itemize}
+
+When in doubt, ask the instructor whether a particular behavior violates the spirit and/or intent of this policy. Please note, violating the academic integrity policy may result in a zero grade for the assignment and/or the student will be reported to the University.
+
+\section*{Support}
+
+\begin{itemize}[before=\raggedright]
+    \item For Canvas, email, Microsoft Office, and Google support, contact the \href{https://it.uw.edu/help/contact/}{UW Help Desk} (help@uw.edu or 206-221-5000).
+    \item \href{https://www.tacoma.uw.edu/digital-learning/e-syllabus}{UWT E-Syllabus}
+    \item \href{https://www.tacoma.uw.edu/drs}{Disability Resources for Students}: The University of Washington Tacoma is committed to making physical facilities and instructional programs accessible to students with disabilities. Disability Resources for Students (DRS), located in MAT 107, functions as the focal point for coordination of services for students with disabilities. If you have a physical, emotional, or mental disability that substantially limits one or more major life activities, including walking, seeing, hearing, speaking, breathing, learning, and working, and will require accommodation in this class, please contact DRS at 253-692-4508, or email at \href{mailto:drsuwt@uw.edu}{drsuwt@uw.edu} for assistance.
+    \item \href{https://www.tacoma.uw.edu/tlc}{UWT Teaching and Learning Center}
+\end{itemize}
+
+\end{document}
